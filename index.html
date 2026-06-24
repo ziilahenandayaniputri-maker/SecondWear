@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SecondWear - Marketplace fashion preloved, thrift, vintage, brand lokal, dan no brand. Sustainable, affordable, dan aesthetic. Vintage Never Goes Out of Style.">
+  <title>SecondWear | Vintage Never Goes Out of Style</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://secondwear.com/">
+  <meta property="og:title" content="SecondWear | Vintage Never Goes Out of Style">
+  <meta property="og:description" content="SecondWear - Marketplace fashion preloved, thrift, vintage, brand lokal, dan no brand. Sustainable, affordable, dan aesthetic.">
+  <meta property="og:image" content="assets/hero.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://secondwear.com/">
+  <meta property="twitter:title" content="SecondWear | Vintage Never Goes Out of Style">
+  <meta property="twitter:description" content="SecondWear - Marketplace fashion preloved, thrift, vintage, brand lokal, dan no brand. Sustainable, affordable, dan aesthetic.">
+  <meta property="twitter:image" content="assets/hero.png">
+
+  <!-- Canonical Link -->
+  <link rel="canonical" href="https://secondwear.com/">
+
+  <!-- Preload Hero Image -->
+  <link rel="preload" href="assets/hero.png" as="image" type="image/png">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="body-fade-transition">
+
+  <!-- Loading Animation Overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loader-spinner"></div>
+    <span class="loader-logo">SecondWear</span>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Navigation Header -->
+  <header class="navbar-wrapper">
+    <div class="container navbar-container">
+      <a href="#" class="logo" onclick="navigateTo('home')">
+        SecondWear<span data-i18n="logo.tagline">Boutique</span>
+      </a>
+      
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#" class="nav-link" data-page="home" onclick="navigateTo('home')" data-i18n="nav.home">Home</a></li>
+        <li><a href="#" class="nav-link" data-page="shop" onclick="navigateTo('shop')" data-i18n="nav.shop">Shop</a></li>
+        <li><a href="#" class="nav-link" data-page="style-inspiration" onclick="navigateTo('style-inspiration')" data-i18n="nav.inspiration">Style Inspiration</a></li>
+        <li><a href="#" class="nav-link" data-page="seller-upload" onclick="navigateTo('seller-upload')" data-i18n="nav.sell">Jual Barang</a></li>
+        <li><a href="#" class="nav-link" data-page="history" onclick="navigateTo('history')" data-i18n="nav.history">Riwayat</a></li>
+        <li id="nav-admin-li" style="display: none;"><a href="#" class="nav-link" data-page="admin" onclick="navigateTo('admin')" data-i18n="nav.admin" style="color:var(--primary); font-weight:600;">Admin</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <!-- Language Switcher Dropdown -->
+        <div class="lang-dropdown-wrapper">
+          <button id="lang-selector-btn" class="lang-selector-btn" aria-haspopup="listbox" aria-expanded="false" title="Switch Language" aria-label="Pilih Bahasa">
+            <span id="current-lang-flag" class="current-lang-flag">🇮🇩</span>
+            <span id="current-lang-name" class="current-lang-name">Indonesia</span>
+            <svg class="chevron-icon" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg>
+          </button>
+          <div class="lang-dropdown-menu">
+            <button class="lang-dropdown-item" data-lang="id" onclick="switchLanguage('id')">
+              <span class="flag-icon">🇮🇩</span>
+              <span class="lang-label">Indonesia</span>
+            </button>
+            <button class="lang-dropdown-item" data-lang="en" onclick="switchLanguage('en')">
+              <span class="flag-icon">🇺🇸</span>
+              <span class="lang-label">English</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Wishlist -->
+        <button class="nav-action-btn" onclick="navigateTo('wishlist')" title="Wishlist" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span id="wishlist-count" class="badge-count" style="display:none;">0</span>
+        </button>
+        
+        <!-- Cart -->
+        <button class="nav-action-btn" onclick="navigateTo('cart')" title="Keranjang Belanja" aria-label="Keranjang Belanja">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span id="cart-count" class="badge-count" style="display:none;">0</span>
+        </button>
+        
+        <!-- Dark Mode Toggle -->
+        <button class="nav-action-btn" onclick="toggleTheme()" title="Ganti Tema" aria-label="Ganti Tema">
+          <span id="theme-toggle-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </span>
+        </button>
+        
+        <!-- Mobile Menu Toggle -->
+        <button class="nav-action-btn mobile-menu-toggle" onclick="toggleMobileMenu()" title="Menu" aria-label="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- 1. HOME VIEW -->
+    <!-- ========================================================= -->
+    <section id="home-view" class="page-view">
+      <div class="hero-section">
+        <div class="hero-overlay"></div>
+        <img class="hero-img" src="assets/hero.png" alt="SecondWear Vintage Editorial" loading="lazy" width="1024" height="1024">
+        <div class="container hero-content">
+          <span class="hero-tagline" data-i18n="home.hero_tag">Vintage Boutique Modern</span>
+          <h1 class="serif-title hero-title" data-i18n="home.hero_title">Vintage Never Goes<br>Out of Style</h1>
+          <p class="hero-subtitle" data-i18n="home.hero_sub">Temukan fashion preloved, thrift, dan local brand kurasi terbaik dengan harga mahasiswa.</p>
+          <button class="btn btn-primary" onclick="navigateTo('shop')" style="width: fit-content; padding: 16px 36px;" data-i18n="home.hero_cta">Explore Collection</button>
+        </div>
+      </div>
+      
+      <!-- Categories Section -->
+      <div class="container category-section">
+        <div class="section-header">
+          <div>
+            <h2 class="serif-title section-title" data-i18n="home.cat_title">Cari Berdasarkan Kategori</h2>
+            <p class="section-subtitle" data-i18n="home.cat_sub">Pilihan style terkurasi untuk melengkapi outfit harianmu</p>
+          </div>
+          <button class="btn btn-text" onclick="navigateTo('shop')" data-i18n="home.cat_btn">Lihat Semua</button>
+        </div>
+        <div id="home-category-grid" class="category-grid"></div>
+      </div>
+      
+      <!-- Popular products Section -->
+      <div class="container product-section">
+        <div class="section-header">
+          <div>
+            <h2 class="serif-title section-title" data-i18n="home.popular_title">Produk Populer</h2>
+            <p class="section-subtitle" data-i18n="home.popular_sub">Koleksi thrift paling banyak diminati minggu ini</p>
+          </div>
+          <button class="btn btn-text" onclick="navigateTo('shop')" data-i18n="home.cat_btn">Lihat Semua</button>
+        </div>
+        <div id="home-popular-grid" class="product-grid"></div>
+      </div>
+
+      <!-- Budget Finds Section -->
+      <div class="container product-section" style="background-color: var(--bg-secondary); padding: 60px 24px; border-radius: var(--radius-lg); margin-bottom: 80px;">
+        <div class="section-header">
+          <div>
+            <h2 class="serif-title section-title" data-i18n="home.budget_title">Budget Finds</h2>
+            <p class="section-subtitle" data-i18n="home.budget_sub">Temukan pakaian keren di bawah Rp50.000 saja!</p>
+          </div>
+          <button class="btn btn-text" onclick="navigateTo('shop')" data-i18n="home.cat_btn">Semua Koleksi</button>
+        </div>
+        <div id="home-budget-grid" class="product-grid"></div>
+      </div>
+      
+      <!-- User Testimonials Section -->
+      <div class="testimonial-section">
+        <div class="container">
+          <div class="section-header text-center" style="flex-direction:column; align-items:center; margin-bottom: 50px;">
+            <h2 class="serif-title section-title" data-i18n="home.test_title">Apa Kata Mereka?</h2>
+            <p class="section-subtitle" data-i18n="home.test_sub">Testimoni nyata dari pembeli setia SecondWear</p>
+          </div>
+          <div id="home-testimonial-grid" class="testimonial-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. SHOP VIEW -->
+    <!-- ========================================================= -->
+    <section id="shop-view" class="page-view">
+      <div class="container">
+        <div class="shop-container">
+          
+          <!-- Filters Sidebar -->
+          <aside class="filter-sidebar">
+            <h3 class="serif-title filter-title" data-i18n="shop.filter_title">Filter</h3>
+            
+            <!-- Category -->
+            <div class="filter-group">
+              <h4 class="filter-group-title" data-i18n="shop.cat_title">Kategori</h4>
+              <ul class="filter-list">
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-category-checkbox" value="jacket"> <span data-i18n="category.jacket">Vintage Jackets</span></label></li>
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-category-checkbox" value="jeans"> <span data-i18n="category.jeans">Denim Collection</span></label></li>
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-category-checkbox" value="shirt"> <span data-i18n="category.shirt">Retro Shirts</span></label></li>
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-category-checkbox" value="sweater"> <span data-i18n="category.sweater">Sweaters</span></label></li>
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-category-checkbox" value="hoodie"> <span data-i18n="category.hoodie">Hoodies</span></label></li>
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-category-checkbox" value="t-shirt"> <span data-i18n="category.t_shirt">T-Shirts</span></label></li>
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-category-checkbox" value="dress"> <span data-i18n="category.dress">Dress</span></label></li>
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-category-checkbox" value="accessories"> <span data-i18n="category.accessories">Accessories</span></label></li>
+              </ul>
+            </div>
+            
+            <!-- Price Range -->
+            <div class="filter-group">
+              <h4 class="filter-group-title" data-i18n="shop.price_title">Rentang Harga</h4>
+              <div class="price-range">
+                <div class="price-range-inputs">
+                  <label for="price-min" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;">Harga Minimum</label>
+                  <input type="number" id="price-min" class="input-field" placeholder="Min" value="0">
+                  <span>-</span>
+                  <label for="price-max" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;">Harga Maksimum</label>
+                  <input type="number" id="price-max" class="input-field" placeholder="Max" value="300000">
+                </div>
+              </div>
+            </div>
+            
+            <!-- Size Chips -->
+            <div class="filter-group">
+              <h4 class="filter-group-title" data-i18n="shop.size_title">Ukuran</h4>
+              <div class="size-chips">
+                <button class="size-chip" data-size="S">S</button>
+                <button class="size-chip" data-size="M">M</button>
+                <button class="size-chip" data-size="L">L</button>
+                <button class="size-chip" data-size="XL">XL</button>
+                <button class="size-chip" data-size="All Size">All</button>
+              </div>
+            </div>
+            
+            <!-- Condition -->
+            <div class="filter-group">
+              <h4 class="filter-group-title" data-i18n="shop.condition_title">Kondisi</h4>
+              <ul class="filter-list">
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-condition-checkbox" value="10"> <span data-i18n="shop.cond_10">10/10 (Seperti Baru)</span></label></li>
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-condition-checkbox" value="9"> <span data-i18n="shop.cond_9">9/10 (Sangat Bagus)</span></label></li>
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-condition-checkbox" value="8"> <span data-i18n="shop.cond_8">8/10 (Bagus)</span></label></li>
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-condition-checkbox" value="7"> <span data-i18n="shop.cond_7">7/10 (Layak Pakai)</span></label></li>
+              </ul>
+            </div>
+
+            <!-- Brand Label type -->
+            <div class="filter-group">
+              <h4 class="filter-group-title" data-i18n="shop.brand_title">Brand & Label</h4>
+              <ul class="filter-list">
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-label-checkbox" value="Vintage"> <span data-i18n="common.vintage">Vintage</span></label></li>
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-label-checkbox" value="Brand Lokal"> <span data-i18n="common.brand_lokal">Brand Lokal</span></label></li>
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-label-checkbox" value="Preloved"> <span data-i18n="common.preloved">Preloved</span></label></li>
+                <li class="filter-item"><label class="filter-label"><input type="checkbox" class="filter-label-checkbox" value="No Brand"> <span data-i18n="common.no_brand">No Brand</span></label></li>
+              </ul>
+            </div>
+            
+            <button class="btn btn-secondary" onclick="resetFilters(); renderShop();" style="width:100%; font-size:0.75rem;" data-i18n="shop.reset_btn">Reset Filter</button>
+          </aside>
+          
+          <!-- Shop Main Area -->
+          <div>
+            <div class="shop-header">
+              <div class="search-bar-wrapper">
+                <input type="text" id="shop-search" class="search-input" data-i18n-placeholder="shop.search_placeholder" placeholder="Cari pakaian thrift impianmu...">
+                <span class="search-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </span>
+              </div>
+              
+              <div class="sort-select-wrapper">
+                <span data-i18n="shop.sort_label">Urutkan:</span>
+                <select id="shop-sort" class="sort-select">
+                  <option value="terbaru" data-i18n="shop.sort_newest">Terbaru</option>
+                  <option value="termurah" data-i18n="shop.sort_lowest">Harga: Termurah</option>
+                  <option value="termahal" data-i18n="shop.sort_highest">Harga: Termahal</option>
+                  <option value="terpopuler" data-i18n="shop.sort_popular">Terpopuler</option>
+                </select>
+              </div>
+            </div>
+            
+            <!-- Products Grid layout -->
+            <div id="shop-grid" class="shop-masonry"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. PRODUCT DETAIL VIEW -->
+    <!-- ========================================================= -->
+    <section id="product-detail-view" class="page-view">
+      <div class="container detail-container">
+        <!-- Breadcrumbs -->
+        <div class="detail-breadcrumbs">
+          <a href="#" onclick="navigateTo('home')" data-i18n="detail.crumb_home">Home</a>
+          <span>/</span>
+          <a href="#" onclick="navigateTo('shop')" data-i18n="detail.crumb_shop">Shop</a>
+          <span>/</span>
+          <a href="#" id="detail-category-crumb" style="text-transform: capitalize;">Category</a>
+          <span>/</span>
+          <span id="detail-product-crumb" style="color: var(--text-primary);">Product Name</span>
+        </div>
+        
+        <div class="detail-grid">
+          <!-- Gallery -->
+          <div class="detail-gallery">
+            <div id="detail-thumbs-grid" class="detail-thumbs"></div>
+            <div class="detail-image-main">
+              <img id="detail-main-image" src="" alt="">
+            </div>
+          </div>
+          
+          <!-- Info Panel -->
+          <div class="detail-info">
+            <div id="detail-labels-container" class="detail-labels"></div>
+            <div id="detail-brand" class="detail-brand"></div>
+            <h1 id="detail-title" class="serif-title detail-title">Product Name</h1>
+            
+            <div class="detail-rating-wrapper">
+              <div class="detail-stars">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:inline;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:inline;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:inline;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:inline;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:inline;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              </div>
+              <span>4.9 (12 <span data-i18n="detail.rating_text">reviews</span>)</span>
+            </div>
+            
+            <div id="detail-price" class="detail-price">Rp0</div>
+            
+            <!-- Attributes Details -->
+            <div class="detail-attributes">
+              <div>
+                <div class="detail-attribute-label" data-i18n="detail.attr_size">Ukuran</div>
+                <div id="detail-attr-size" class="detail-attribute-value">-</div>
+              </div>
+              <div>
+                <div class="detail-attribute-label" data-i18n="detail.attr_cond">Kondisi</div>
+                <div id="detail-attr-condition" class="detail-attribute-value">-</div>
+              </div>
+              <div>
+                <div class="detail-attribute-label" data-i18n="detail.attr_origin">Asal Item</div>
+                <div id="detail-attr-label" class="detail-attribute-value">-</div>
+              </div>
+            </div>
+
+            <p id="detail-description-short" class="detail-description-short"></p>
+            <p id="detail-description" class="detail-description">Description goes here...</p>
+            
+            <!-- Quantity adjust -->
+            <div style="margin-bottom: 24px;">
+              <span id="detail-stock-value" style="font-size:0.875rem; color:var(--text-secondary);">Stok: -</span>
+            </div>
+            
+            <div class="detail-actions">
+              <div class="qty-selector">
+                <button class="qty-btn" onclick="adjustDetailQty(-1)">-</button>
+                <input id="detail-qty-input" class="qty-input" type="text" value="1" readonly>
+                <button class="qty-btn" onclick="adjustDetailQty(1)">+</button>
+              </div>
+              
+              <button id="detail-add-cart-btn" class="btn btn-secondary" style="flex:1;" data-i18n="detail.btn_add_cart">Tambah ke Keranjang</button>
+              
+              <button id="detail-wish-btn" class="btn btn-secondary detail-wishlist-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </button>
+            </div>
+            
+            <button id="detail-buy-now-btn" class="btn btn-primary" style="width:100%; padding: 14px 20px;" data-i18n="detail.btn_buy_now">Beli Sekarang</button>
+          </div>
+        </div>
+        
+        <!-- Recommended Section -->
+        <div>
+          <h2 class="serif-title section-title" style="margin-bottom:30px; font-size:1.75rem;" data-i18n="detail.rec_title">Rekomendasi Pilihan</h2>
+          <div id="detail-recommendations-grid" class="product-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. STYLE INSPIRATION VIEW -->
+    <!-- ========================================================= -->
+    <section id="style-inspiration-view" class="page-view">
+      <div class="container style-container">
+        <div class="section-header text-center" style="flex-direction:column; align-items:center; margin-bottom:40px;">
+          <h2 class="serif-title section-title" data-i18n="style.title">Style Moodboard</h2>
+          <p class="section-subtitle" data-i18n="style.sub">Temukan inspirasi style vintage terbaik dan dapatkan langsung tampilannya!</p>
+        </div>
+        
+        <!-- Style category tabs -->
+        <div id="style-tabs-list" class="style-tabs"></div>
+        
+        <!-- Moodboard layout -->
+        <div class="style-moodboard">
+          <div class="moodboard-gallery">
+            <div class="moodboard-img moodboard-img-large"><img id="style-img-1" src="" alt="look 1"></div>
+            <div class="moodboard-img"><img id="style-img-2" src="" alt="look 2"></div>
+            <div class="moodboard-img"><img id="style-img-3" src="" alt="look 3"></div>
+          </div>
+          
+          <div class="moodboard-details">
+            <h3 id="style-moodboard-title" class="serif-title moodboard-title">Style Name</h3>
+            <p id="style-moodboard-desc" class="moodboard-desc">Description</p>
+            
+            <h4 class="moodboard-shop-look-title" data-i18n="style.shop_look">Shop The Look</h4>
+            <div id="style-moodboard-products" class="moodboard-products"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. WISHLIST VIEW -->
+    <!-- ========================================================= -->
+    <section id="wishlist-view" class="page-view">
+      <div class="container wishlist-container">
+        <h2 class="serif-title section-title" style="margin-bottom:40px;" data-i18n="wish.title">Wishlist Saya</h2>
+        
+        <!-- Empty State -->
+        <div id="wishlist-empty-state" class="wishlist-empty" style="display:none;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin: 0 auto 16px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <h3 class="serif-title" style="font-size: 1.5rem; margin-bottom: 8px;" data-i18n="wish.empty_title">Wishlist Anda Kosong</h3>
+          <p style="font-size: 0.875rem;" data-i18n="wish.empty_sub">Simpan pakaian vintage favorit Anda saat browsing toko.</p>
+          <button class="btn btn-primary" onclick="navigateTo('shop')" style="margin-top: 16px;" data-i18n="wish.btn_browse">Browse Shop</button>
+        </div>
+        
+        <!-- Wishlist List -->
+        <div id="wishlist-has-items">
+          <div class="wishlist-table-header">
+            <div data-i18n="wish.th_img">Foto</div>
+            <div data-i18n="wish.th_detail">Detail Barang</div>
+            <div data-i18n="wish.th_price">Harga</div>
+            <div data-i18n="wish.th_action">Tindakan</div>
+            <div data-i18n="wish.th_remove">Hapus</div>
+          </div>
+          <div id="wishlist-table-body" style="display: flex; flex-direction: column;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. CART VIEW -->
+    <!-- ========================================================= -->
+    <section id="cart-view" class="page-view">
+      <div class="container cart-container">
+        <h2 class="serif-title section-title" style="margin-bottom:40px;" data-i18n="cart.title">Keranjang Belanja</h2>
+        
+        <!-- Empty State -->
+        <div id="cart-empty-state" class="wishlist-empty" style="display:none;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin: 0 auto 16px;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <h3 class="serif-title" style="font-size: 1.5rem; margin-bottom: 8px;" data-i18n="cart.empty_title">Keranjang Belanja Kosong</h3>
+          <p style="font-size: 0.875rem;" data-i18n="cart.empty_sub">Masukkan pakaian vintage impian Anda ke keranjang untuk memesan.</p>
+          <button class="btn btn-primary" onclick="navigateTo('shop')" style="margin-top: 16px;" data-i18n="cart.btn_shop">Belanja Sekarang</button>
+        </div>
+        
+        <!-- Cart Layout -->
+        <div id="cart-has-items" class="cart-grid">
+          <div>
+            <div class="cart-header">
+              <div data-i18n="cart.th_item">Barang</div>
+              <div data-i18n="cart.th_detail">Detail</div>
+              <div data-i18n="cart.th_price">Harga</div>
+              <div data-i18n="cart.th_qty">Jumlah</div>
+              <div data-i18n="cart.th_remove">Hapus</div>
+            </div>
+            <div id="cart-items-body" style="display: flex; flex-direction: column;"></div>
+          </div>
+          
+          <!-- Summary card -->
+          <aside class="cart-summary">
+            <h3 class="serif-title summary-title" data-i18n="cart.summary_title">Ringkasan Belanja</h3>
+            
+            <!-- Voucher box -->
+            <div class="voucher-form">
+              <input type="text" id="voucher-input" class="input-field" style="padding: 10px;" data-i18n-placeholder="cart.voucher_placeholder" placeholder="Kode Voucher (MHS10 / FREEONGKIR)">
+              <button class="btn btn-primary" onclick="applyVoucher()" style="padding:10px 16px; font-size:0.75rem;" data-i18n="cart.voucher_btn">Gunakan</button>
+            </div>
+            <div id="voucher-alert" style="margin-bottom: 16px;"></div>
+            
+            <div class="summary-row">
+              <span data-i18n="cart.subtotal">Subtotal</span>
+              <span id="cart-subtotal">Rp0</span>
+            </div>
+            <div class="summary-row">
+              <span data-i18n="cart.discount">Diskon Voucher</span>
+              <span id="cart-discount" style="color: var(--accent-red);">Rp0</span>
+            </div>
+            <div class="summary-row">
+              <span data-i18n="cart.shipping">Estimasi Ongkir</span>
+              <span id="cart-shipping">Rp15.000</span>
+            </div>
+            
+            <div class="summary-row total">
+              <span data-i18n="cart.total">Total Bayar</span>
+              <span id="cart-total">Rp0</span>
+            </div>
+            
+            <button class="btn btn-primary" onclick="navigateTo('checkout')" style="width:100%; margin-top:24px; padding: 14px 20px;" data-i18n="cart.btn_checkout">Lanjut ke Checkout</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 7. CHECKOUT VIEW -->
+    <!-- ========================================================= -->
+    <section id="checkout-view" class="page-view">
+      <div class="container checkout-container">
+        <h2 class="serif-title section-title" style="margin-bottom:40px;" data-i18n="checkout.title">Proses Checkout</h2>
+        
+        <form class="checkout-grid" onsubmit="processCheckout(event)">
+          <!-- Shipping Forms -->
+          <div class="checkout-form-section">
+            <div>
+              <h3 class="checkout-block-title" data-i18n="checkout.form_ship_title">Informasi Pengiriman</h3>
+              <div class="checkout-form-grid">
+                <div class="checkout-form-full">
+                  <label style="font-size:0.8125rem; font-weight:600; display:block; margin-bottom:8px;" data-i18n="checkout.label_name">Nama Lengkap Penerima</label>
+                  <input type="text" id="checkout-name" class="input-field" required data-i18n-placeholder="checkout.placeholder_name" placeholder="Contoh: Zila Ramadhani">
+                </div>
+                <div class="checkout-form-full">
+                  <label style="font-size:0.8125rem; font-weight:600; display:block; margin-bottom:8px;" data-i18n="checkout.label_phone">Nomor Telepon / WhatsApp</label>
+                  <input type="tel" id="checkout-phone" class="input-field" required pattern="^(\+62|62|0)8[0-9]{8,11}$" title="Nomor telepon harus dimulai dengan 08, 628, atau +628 dan terdiri dari 10-14 digit" data-i18n-placeholder="checkout.placeholder_phone" placeholder="Contoh: 081234567890">
+                </div>
+                <div class="checkout-form-full">
+                  <label style="font-size:0.8125rem; font-weight:600; display:block; margin-bottom:8px;" data-i18n="checkout.label_address">Alamat Lengkap Pengiriman</label>
+                  <textarea id="checkout-address" class="input-field" rows="4" required data-i18n-placeholder="checkout.placeholder_address" placeholder="Nama jalan, Nomor rumah, RT/RW, Kecamatan, Kota, Kode Pos" style="resize: none;"></textarea>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Payment Selector -->
+            <div>
+              <h3 class="checkout-block-title" data-i18n="checkout.payment_title">Metode Pembayaran</h3>
+              <div class="payment-methods">
+                
+                <div class="payment-option" onclick="selectPaymentOption(this)">
+                  <input type="radio" name="payment_method" value="BCA" required style="accent-color: var(--primary);">
+                  <div class="payment-option-details">
+                    <div class="payment-option-name" data-i18n="checkout.pay_bca_title">Transfer Bank BCA</div>
+                    <div class="payment-option-desc" data-i18n="checkout.pay_bca_desc">Konfirmasi otomatis. Detail rekening akan tertera setelah checkout.</div>
+                  </div>
+                </div>
+                
+                <div class="payment-option" onclick="selectPaymentOption(this)">
+                  <input type="radio" name="payment_method" value="DANA" style="accent-color: var(--primary);">
+                  <div class="payment-option-details">
+                    <div class="payment-option-name" data-i18n="checkout.pay_dana_title">E-Wallet DANA</div>
+                    <div class="payment-option-desc" data-i18n="checkout.pay_dana_desc">Bayar instan via aplikasi DANA.</div>
+                  </div>
+                </div>
+
+                <div class="payment-option" onclick="selectPaymentOption(this)">
+                  <input type="radio" name="payment_method" value="GOPAY" style="accent-color: var(--primary);">
+                  <div class="payment-option-details">
+                    <div class="payment-option-name" data-i18n="checkout.pay_gopay_title">E-Wallet GoPay</div>
+                    <div class="payment-option-desc" data-i18n="checkout.pay_gopay_desc">Bayar instan via aplikasi Gojek/GoPay.</div>
+                  </div>
+                </div>
+                
+                <div class="payment-option" onclick="selectPaymentOption(this)">
+                  <input type="radio" name="payment_method" value="COD" style="accent-color: var(--primary);">
+                  <div class="payment-option-details">
+                    <div class="payment-option-name" data-i18n="checkout.pay_cod_title">Cash on Delivery (COD)</div>
+                    <div class="payment-option-desc" data-i18n="checkout.pay_cod_desc">Bayar tunai di tempat saat kurir mengantarkan paket.</div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+          
+          <!-- Summary list -->
+          <aside class="checkout-summary">
+            <h3 class="serif-title summary-title" data-i18n="checkout.summary_title">Ringkasan Pesanan</h3>
+            
+            <div id="checkout-items-summary" style="margin-bottom: 24px;"></div>
+            
+            <div class="summary-row">
+              <span data-i18n="checkout.subtotal">Subtotal</span>
+              <span id="checkout-subtotal">Rp0</span>
+            </div>
+            <div class="summary-row">
+              <span data-i18n="checkout.discount">Diskon Voucher</span>
+              <span id="checkout-discount" style="color: var(--accent-red);">Rp0</span>
+            </div>
+            <div class="summary-row">
+              <span data-i18n="checkout.shipping">Ongkos Kirim</span>
+              <span id="checkout-shipping">Rp15.000</span>
+            </div>
+            
+            <div class="summary-row total" style="margin-bottom: 24px;">
+              <span data-i18n="checkout.total">Total Pembayaran</span>
+              <span id="checkout-total">Rp0</span>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width:100%; padding: 14px 20px;" data-i18n="checkout.btn_submit">Selesaikan Pemesanan</button>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 8. INVOICE VIEW -->
+    <!-- ========================================================= -->
+    <section id="invoice-view" class="page-view">
+      <div class="container invoice-wrapper">
+        <div id="invoice-printable-card" class="invoice-card">
+          <div class="invoice-header">
+            <div>
+              <div class="invoice-logo">SecondWear</div>
+              <span style="font-size: 0.8125rem; color:var(--text-secondary); margin-top:4px; display:block;" data-i18n="inv.logo_sub">Vintage boutique ecommerce</span>
+            </div>
+            <div>
+              <div id="inv-status" class="invoice-badge" data-i18n="history.stage_pending">Menunggu</div>
+            </div>
+          </div>
+          
+          <div class="invoice-details-grid">
+            <div>
+              <div class="invoice-detail-col-title" data-i18n="inv.label_order_id">Nomor Pesanan</div>
+              <div id="inv-order-id" style="font-weight: 600; font-size:1.125rem;">SW-2026-0000</div>
+              <span id="inv-date" style="font-size:0.75rem; color:var(--text-secondary); display:block; margin-top:4px;">Tanggal</span>
+            </div>
+            <div>
+              <div class="invoice-detail-col-title" data-i18n="inv.label_ship">Alamat Pengiriman</div>
+              <div id="inv-ship-name" style="font-weight: 600;">Penerima</div>
+              <div id="inv-ship-address" style="font-size:0.8125rem; color:var(--text-secondary); line-height:1.4; margin-top:4px;">Alamat</div>
+              <div id="inv-ship-phone" style="font-size:0.8125rem; color:var(--text-secondary);">Telepon</div>
+            </div>
+            <div>
+              <div class="invoice-detail-col-title" data-i18n="inv.label_pay">Metode Pembayaran</div>
+              <div id="inv-payment-method" style="font-weight: 600;">Transfer BCA</div>
+              <span id="inv-payment-status" style="font-size:0.75rem; color:var(--text-secondary); display:block; margin-top:4px;" data-i18n="inv.status_unpaid">Status: Menunggu Pembayaran</span>
+            </div>
+          </div>
+          
+          <table class="invoice-table">
+            <thead>
+              <tr>
+                <th data-i18n="inv.th_product">Produk</th>
+                <th style="text-align: right;" data-i18n="inv.th_total">Total Harga</th>
+              </tr>
+            </thead>
+            <tbody id="inv-products-table"></tbody>
+          </table>
+          
+          <div class="invoice-total-section">
+            <div style="display:flex; justify-content:space-between; width:220px; font-size:0.875rem; color:var(--text-secondary);">
+              <span data-i18n="inv.label_subtotal">Subtotal:</span>
+              <span id="inv-subtotal">Rp0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; width:220px; font-size:0.875rem; color:var(--text-secondary);">
+              <span data-i18n="inv.label_discount">Diskon Voucher:</span>
+              <span id="inv-discount" style="color:var(--accent-red);">Rp0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; width:220px; font-size:0.875rem; color:var(--text-secondary);">
+              <span data-i18n="inv.label_shipping">Ongkos Kirim:</span>
+              <span id="inv-shipping">Rp0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; width:220px; font-size:1.125rem; font-weight:700; color:var(--text-primary); border-top:1px solid var(--border); padding-top:8px; margin-top:4px;">
+              <span data-i18n="inv.label_total">Total Bayar:</span>
+              <span id="inv-total">Rp0</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="invoice-actions">
+          <button class="btn btn-secondary" onclick="printInvoice()" data-i18n="inv.btn_print">Cetak Struk</button>
+          <button class="btn btn-secondary" onclick="simulatePDFDownload()" data-i18n="inv.btn_pdf">Unduh PDF</button>
+          <button class="btn btn-primary" onclick="navigateTo('home')" data-i18n="inv.btn_home">Kembali ke Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 9. PURCHASE HISTORY (RIWAYAT) VIEW -->
+    <!-- ========================================================= -->
+    <section id="history-view" class="page-view">
+      <div class="container history-container">
+        <h2 class="serif-title section-title" style="margin-bottom:40px;" data-i18n="history.title">Riwayat Transaksi</h2>
+        
+        <div id="history-list-container"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 10. SELLER UPLOAD PAGE -->
+    <!-- ========================================================= -->
+    <section id="seller-upload-view" class="page-view">
+      <div class="container upload-container">
+        <h2 class="serif-title section-title" style="margin-bottom:20px; text-align: center;" data-i18n="seller.title">Mulai Jual Pakaian</h2>
+        <p class="section-subtitle text-center" style="margin-bottom:40px;" data-i18n="seller.sub">Bantu jaga bumi dengan memperpanjang masa pakai pakaian lamamu. Unggah barang thrift/vintage barumu!</p>
+        
+        <div class="upload-card">
+          <form id="seller-upload-form" onsubmit="handleSellerUpload(event)">
+            
+            <div class="image-upload-zone" onclick="document.getElementById('upload-images').click()">
+              <input type="file" id="upload-images" accept="image/*" multiple onchange="handleSellerImageSelect(event)">
+              <div class="image-upload-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              </div>
+              <h4 style="font-weight: 600; margin-bottom: 8px;" data-i18n="seller.upload_title">Pilih Foto Pakaian</h4>
+              <p style="font-size:0.75rem; color:var(--text-secondary);" data-i18n="seller.upload_sub">Mendukung PNG, JPG. Maksimal 4 file foto produk.</p>
+              
+              <!-- Images display previews -->
+              <div id="image-preview-wrapper" class="image-preview-grid">
+                <div style="grid-column: span 4; text-align: center; color: var(--text-muted); font-size: 0.8125rem;" data-i18n="seller.upload_empty">
+                  Belum ada foto terpilih
+                </div>
+              </div>
+            </div>
+            
+            <div class="checkout-form-grid" style="margin-bottom:30px;">
+              <div class="checkout-form-full">
+                <label style="font-size:0.8125rem; font-weight:600; display:block; margin-bottom:8px;" data-i18n="seller.label_name">Nama Pakaian / Judul Produk</label>
+                <input type="text" id="upload-name" class="input-field" required data-i18n-placeholder="seller.placeholder_name" placeholder="Contoh: Vintage Knit Pattern Sweater Beige">
+              </div>
+              <div>
+                <label style="font-size:0.8125rem; font-weight:600; display:block; margin-bottom:8px;" data-i18n="seller.label_price">Harga Jual (Rupiah)</label>
+                <input type="number" id="upload-price" class="input-field" required min="1000" data-i18n-placeholder="seller.placeholder_price" placeholder="Contoh: 120000">
+              </div>
+              <div>
+                <label style="font-size:0.8125rem; font-weight:600; display:block; margin-bottom:8px;" data-i18n="seller.label_cat">Kategori</label>
+                <select id="upload-category" class="input-field" required>
+                  <option value="" data-i18n="seller.opt_cat_select">Pilih Kategori</option>
+                  <option value="hoodie">Hoodie</option>
+                  <option value="jacket">Jacket</option>
+                  <option value="shirt">Shirt</option>
+                  <option value="t-shirt">T-shirt</option>
+                  <option value="jeans">Jeans</option>
+                  <option value="sweater">Sweater</option>
+                  <option value="dress">Dress</option>
+                  <option value="accessories">Accessories</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.8125rem; font-weight:600; display:block; margin-bottom:8px;" data-i18n="seller.label_size">Ukuran (Size)</label>
+                <input type="text" id="upload-size" class="input-field" required data-i18n-placeholder="seller.placeholder_size" placeholder="Contoh: M / L / 30 / XL">
+              </div>
+              <div>
+                <label style="font-size:0.8125rem; font-weight:600; display:block; margin-bottom:8px;" data-i18n="seller.label_cond">Kondisi Barang</label>
+                <select id="upload-condition" class="input-field" required>
+                  <option value="" data-i18n="seller.opt_cond_select">Pilih Kondisi</option>
+                  <option value="10">10/10 (Seperti Baru)</option>
+                  <option value="9">9/10 (Sangat Bagus)</option>
+                  <option value="8">8/10 (Bagus)</option>
+                  <option value="7">7/10 (Layak Pakai)</option>
+                </select>
+              </div>
+              <div class="checkout-form-full">
+                <label style="font-size:0.8125rem; font-weight:600; display:block; margin-bottom:8px;" data-i18n="seller.label_origin">Asal Label</label>
+                <select id="upload-label" class="input-field" required>
+                  <option value="Vintage">Vintage</option>
+                  <option value="Preloved">Preloved</option>
+                  <option value="Brand Lokal">Brand Lokal</option>
+                  <option value="No Brand">No Brand</option>
+                </select>
+              </div>
+              <div class="checkout-form-full">
+                <label style="font-size:0.8125rem; font-weight:600; display:block; margin-bottom:8px;" data-i18n="seller.label_desc">Deskripsi & Detail Minus</label>
+                <textarea id="upload-desc" class="input-field" rows="4" required data-i18n-placeholder="seller.placeholder_desc" placeholder="Tuliskan detail serat bahan, ukuran panjang x lebar dada, dan detail kekurangan jika ada minus noda atau robek..." style="resize:none;"></textarea>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:14px 20px;" data-i18n="seller.btn_submit">Ajukan Penjualan ke Admin</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 11. ADMIN DASHBOARD VIEW -->
+    <!-- ========================================================= -->
+    <section id="admin-view" class="page-view">
+      <div class="container admin-container">
+        <div class="section-header" style="align-items: center; margin-bottom: 30px;">
+          <div>
+            <h2 class="serif-title section-title" data-i18n="admin.title">Admin Dashboard</h2>
+            <p class="section-subtitle" data-i18n="admin.sub">Kelola database produk, status pesanan, dan verifikasi seller secara real-time</p>
+          </div>
+          <button class="btn btn-primary" onclick="openProductCrudModal()" style="font-size:0.75rem; padding: 10px 20px;" data-i18n="admin.btn_add">+ Tambah Produk</button>
+        </div>
+        
+        <!-- Tabs subnav -->
+        <nav class="admin-tabs">
+          <button class="admin-tab active" data-tab="stats" onclick="changeAdminTab('stats')" data-i18n="admin.tab_stats">Statistik & Grafik</button>
+          <button class="admin-tab" data-tab="products" onclick="changeAdminTab('products')" data-i18n="admin.tab_products">Daftar Produk</button>
+          <button class="admin-tab" data-tab="orders" onclick="changeAdminTab('orders')" data-i18n="admin.tab_orders">Kelola Pesanan</button>
+          <button class="admin-tab" data-tab="approvals" onclick="changeAdminTab('approvals')" data-i18n="admin.tab_approvals">Persetujuan Seller</button>
+        </nav>
+        
+        <!-- Stats Summary grid -->
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <div class="stat-label" data-i18n="admin.stat_live">Total Produk Live</div>
+            <div id="adm-stat-products" class="stat-value">0</div>
+            <div class="stat-change up">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              <span data-i18n="admin.trend_products">+8% dari bulan lalu</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" data-i18n="admin.stat_tx">Total Transaksi</div>
+            <div id="adm-stat-orders" class="stat-value">0</div>
+            <div class="stat-change up">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              <span data-i18n="admin.trend_orders">+12% dari bulan lalu</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" data-i18n="admin.stat_rev">Total Pendapatan</div>
+            <div id="adm-stat-revenue" class="stat-value">Rp0</div>
+            <div class="stat-change up">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              <span data-i18n="admin.trend_revenue">+30% dari bulan lalu</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label" data-i18n="admin.stat_users">Total Anggota Terdaftar</div>
+            <div class="stat-value">125</div>
+            <div class="stat-change up">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              <span data-i18n="admin.trend_users">+2% dari bulan lalu</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Panel 1: Stats Visualizations -->
+        <div id="admin-panel-stats" class="admin-panel-section">
+          <div class="admin-main-grid">
+            <div class="admin-panel">
+              <h3 class="admin-panel-title" data-i18n="admin.chart_title">Grafik Jumlah Stok per Kategori</h3>
+              <!-- Simple Chart Representation -->
+              <div id="admin-chart-categories" class="chart-container-visual"></div>
+            </div>
+            
+            <div class="admin-panel">
+              <h3 class="admin-panel-title" data-i18n="admin.info_title">Informasi Cepat Toko</h3>
+              <div style="display:flex; flex-direction:column; gap:16px; font-size:0.875rem;">
+                <div class="flex-between">
+                  <span style="color:var(--text-secondary);" data-i18n="admin.info_target">Target Bulanan:</span>
+                  <span style="font-weight:600;">Rp50.000.000</span>
+                </div>
+                <div class="flex-between">
+                  <span style="color:var(--text-secondary);" data-i18n="admin.info_conversion">Rasio Konversi Cart:</span>
+                  <span style="font-weight:600; color:var(--accent-green);">14.2%</span>
+                </div>
+                <div class="flex-between">
+                  <span style="color:var(--text-secondary);" data-i18n="admin.info_fulfillment">Waktu Proses Pesanan:</span>
+                  <span style="font-weight:600;">&lt; 6 Jam</span>
+                </div>
+                <div class="flex-between">
+                  <span style="color:var(--text-secondary);" data-i18n="admin.info_satisfaction">Kepuasan Pembeli:</span>
+                  <span style="font-weight:600; color:var(--accent-green);">4.9 / 5.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Panel 2: Product Database Table -->
+        <div id="admin-panel-products" class="admin-panel-section" style="display:none;">
+          <div class="admin-panel">
+            <div class="admin-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="admin.th_id">ID</th>
+                    <th data-i18n="admin.th_name">Nama Pakaian</th>
+                    <th data-i18n="admin.th_cat">Kategori</th>
+                    <th data-i18n="admin.th_price">Harga</th>
+                    <th data-i18n="admin.th_size">Size</th>
+                    <th data-i18n="admin.th_stock">Stok</th>
+                    <th data-i18n="admin.th_status">Status</th>
+                    <th data-i18n="admin.th_action">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-products-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Panel 3: Orders List Table -->
+        <div id="admin-panel-orders" class="admin-panel-section" style="display:none;">
+          <div class="admin-panel">
+            <div class="admin-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="admin.th_id">ID Order</th>
+                    <th data-i18n="admin.th_date">Tanggal</th>
+                    <th data-i18n="admin.th_buyer">Pembeli</th>
+                    <th data-i18n="admin.th_items">Barang</th>
+                    <th data-i18n="admin.th_total">Total</th>
+                    <th data-i18n="admin.th_status_order">Status Pesanan</th>
+                    <th data-i18n="admin.th_invoice">Invoice</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Approvals Table -->
+        <div id="admin-panel-approvals" class="admin-panel-section" style="display:none;">
+          <div class="admin-panel">
+            <div class="admin-table-wrapper">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="admin.th_id">ID</th>
+                    <th data-i18n="admin.th_name">Nama Pakaian</th>
+                    <th data-i18n="admin.th_cat">Kategori</th>
+                    <th data-i18n="admin.th_price">Harga</th>
+                    <th data-i18n="admin.th_size">Size</th>
+                    <th data-i18n="admin.th_cond">Kondisi</th>
+                    <th data-i18n="admin.th_action_review">Aksi Review</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-approvals-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+  </main>
+
+  <!-- Product CRUD Modal Window -->
+  <div id="admin-product-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header flex-between">
+        <h3 id="admin-modal-title" class="serif-title" style="font-size:1.25rem;" data-i18n="admin.modal_title_add">Tambah Produk Baru</h3>
+        <button onclick="closeProductCrudModal()" style="color:var(--text-secondary);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="admin-product-form" onsubmit="submitProductCrud(event)">
+        <div class="modal-body">
+          <div class="checkout-form-grid" style="row-gap: 16px;">
+            <div class="checkout-form-full">
+              <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:6px;" data-i18n="admin.modal_label_name">Nama Pakaian</label>
+              <input type="text" id="crud-name" class="input-field" required placeholder="Contoh: Vintage Trench Coat">
+            </div>
+            <div>
+              <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:6px;" data-i18n="admin.modal_label_price">Harga Jual</label>
+              <input type="number" id="crud-price" class="input-field" required min="1000" placeholder="150000">
+            </div>
+            <div>
+              <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:6px;" data-i18n="admin.modal_label_cat">Kategori</label>
+              <select id="crud-category" class="input-field" required>
+                <option value="hoodie">Hoodie</option>
+                <option value="jacket">Jacket</option>
+                <option value="shirt">Shirt</option>
+                <option value="t-shirt">T-shirt</option>
+                <option value="jeans">Jeans</option>
+                <option value="sweater">Sweater</option>
+                <option value="dress">Dress</option>
+                <option value="accessories">Accessories</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:6px;" data-i18n="admin.modal_label_size">Ukuran (Size)</label>
+              <input type="text" id="crud-size" class="input-field" required placeholder="Contoh: L / XL / 31">
+            </div>
+            <div>
+              <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:6px;" data-i18n="admin.modal_label_stock">Jumlah Stok</label>
+              <input type="number" id="crud-stock" class="input-field" required min="0" placeholder="5">
+            </div>
+            <div>
+              <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:6px;" data-i18n="admin.modal_label_cond">Kondisi Barang</label>
+              <select id="crud-condition" class="input-field" required>
+                <option value="10">10/10 (Seperti Baru)</option>
+                <option value="9">9/10 (Sangat Bagus)</option>
+                <option value="8">8/10 (Bagus)</option>
+                <option value="7">7/10 (Layak Pakai)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:6px;" data-i18n="admin.modal_label_origin">Asal Label</label>
+              <select id="crud-label" class="input-field" required>
+                <option value="Vintage">Vintage</option>
+                <option value="Preloved">Preloved</option>
+                <option value="Brand Lokal">Brand Lokal</option>
+                <option value="No Brand">No Brand</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:6px;">Brand</label>
+              <input type="text" id="crud-brand" class="input-field" required placeholder="Contoh: Nike / Levi's">
+            </div>
+            <div>
+              <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:6px;">Product Vibe</label>
+              <select id="crud-vibe" class="input-field" required>
+                <option value="casual">Casual</option>
+                <option value="vintage">Vintage</option>
+                <option value="streetwear">Streetwear</option>
+                <option value="luxury">Luxury</option>
+                <option value="minimal">Minimal</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:6px;">Rarity</label>
+              <select id="crud-rarity" class="input-field" required>
+                <option value="common">Common</option>
+                <option value="rare">Rare</option>
+                <option value="limited">Limited</option>
+              </select>
+            </div>
+            <div class="checkout-form-full">
+              <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:6px;" data-i18n="admin.modal_label_badge">Badge Promo (Opsional)</label>
+              <select id="crud-badge" class="input-field">
+                <option value="NONE" data-i18n="admin.modal_opt_no_badge">Tidak ada badge</option>
+                <option value="NEW">New (Blue)</option>
+                <option value="HOT">Hot (Red)</option>
+                <option value="RARE">Rare (Gold)</option>
+              </select>
+            </div>
+            <div class="checkout-form-full">
+              <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:6px;">Deskripsi Singkat (Marketing Copy)</label>
+              <input type="text" id="crud-desc-short" class="input-field" required placeholder="Copy marketing singkat...">
+            </div>
+            <div class="checkout-form-full">
+              <label style="font-size:0.75rem; font-weight:600; display:block; margin-bottom:6px;" data-i18n="admin.modal_label_desc">Deskripsi Lengkap</label>
+              <textarea id="crud-desc" class="input-field" rows="3" required placeholder="Deskripsi detail pakaian..." style="resize:none;"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeProductCrudModal()" style="font-size:0.75rem; padding: 10px 18px;" data-i18n="admin.modal_btn_cancel">Batal</button>
+          <button type="submit" class="btn btn-primary" style="font-size:0.75rem; padding: 10px 18px;" data-i18n="admin.modal_btn_save">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">SecondWear</div>
+          <p class="footer-desc">Marketplace kurasi fashion thrift, vintage, preloved, dan local brand untuk mahasiswa. Bergabung dalam fashion berkelanjutan.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">SecondWear</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="navigateTo('home')" data-i18n="nav.home">Home</a></li>
+            <li><a href="#" onclick="navigateTo('shop')" data-i18n="nav.shop">Shop Collection</a></li>
+            <li><a href="#" onclick="navigateTo('style-inspiration')" data-i18n="nav.inspiration">Style Inspiration</a></li>
+            <li><a href="#" onclick="navigateTo('seller-upload')" data-i18n="nav.sell">Jual Barang Anda</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Bantuan</h4>
+          <ul class="footer-links">
+            <li><a href="#">Cara Pemesanan</a></li>
+            <li><a href="#">Kebijakan Pengembalian</a></li>
+            <li><a href="#">FAQ Mahasiswa</a></li>
+            <li><a href="#">Kontak Kami</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Ikuti Kami</h4>
+          <ul class="footer-links">
+            <li><a href="#">Instagram @secondwear</a></li>
+            <li><a href="#">Pinterest secondwear</a></li>
+            <li><a href="#">TikTok @secondwear.co</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom flex-between">
+        <span>&copy; 2026 SecondWear Co. All Rights Reserved.</span>
+        <span>Sustainable & Affordable Thrift Boutique</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Code Scripts import -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // System to show/hide admin link based on role
+    (function() {
+      function updateAdminVisibility() {
+        const adminLi = document.getElementById('nav-admin-li');
+        if (adminLi) {
+          const isAdmin = typeof state !== 'undefined' && state.currentUser && state.currentUser.role === 'admin';
+          adminLi.style.display = isAdmin ? 'block' : 'none';
+        }
+      }
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(updateAdminVisibility, 100);
+      });
+      // Hook into navigateTo
+      const origNavigate = window.navigateTo;
+      window.navigateTo = function() {
+        if (typeof origNavigate === 'function') {
+          origNavigate.apply(this, arguments);
+        }
+        setTimeout(updateAdminVisibility, 50);
+      };
+    })();
+  </script>
+</body>
+</html>
